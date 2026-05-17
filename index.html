@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aishwarya Shelke — Product Design</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,300;1,9..40,400&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #f9f8f6; --surface: #ffffff; --border: #e8e5e0;
+      --text-primary: #1a1916; --text-secondary: #6b6760; --text-muted: #a09d98;
+      --accent: #2a6ef5; --accent-light: #eef2fe; --accent-hover: #1a5de0;
+      --radius: 12px; --radius-lg: 20px;
+      --shadow-sm: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+      --shadow-lg: 0 12px 40px rgba(0,0,0,0.09), 0 4px 12px rgba(0,0,0,0.05);
+      --font-sans: 'DM Sans', sans-serif; --font-serif: 'DM Serif Display', serif;
+      --transition: 0.2s ease;
+    }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--font-sans); background: var(--bg); color: var(--text-primary); line-height: 1.6; font-size: 16px; -webkit-font-smoothing: antialiased; }
+
+    /* NAV */
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; height: 60px; background: rgba(249,248,246,0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-family: var(--font-serif); font-size: 1.1rem; color: var(--text-primary); text-decoration: none; letter-spacing: -0.01em; }
+    .nav-links { display: flex; gap: 32px; list-style: none; }
+    .nav-links a { font-size: 0.875rem; font-weight: 400; color: var(--text-secondary); text-decoration: none; transition: color var(--transition); }
+    .nav-links a:hover, .nav-links a.active { color: var(--text-primary); }
+    .nav-cta { font-size: 0.875rem; font-weight: 500; color: var(--accent); text-decoration: none; padding: 7px 16px; border: 1.5px solid var(--accent); border-radius: 8px; transition: all var(--transition); }
+    .nav-cta:hover { background: var(--accent); color: #fff; }
+
+    /* LAYOUT */
+    .container { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+    section { padding: 96px 0; }
+
+    /* HERO */
+    #hero { min-height: 100vh; display: flex; align-items: center; padding-top: 60px; }
+    .hero-inner { padding: 0 32px; max-width: 880px; margin: 0 auto; width: 100%; }
+    .hero-eyebrow { display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 28px; opacity: 0; animation: fadeUp 0.6s ease 0.1s forwards; }
+    .hero-dot { width: 6px; height: 6px; background: #4caf69; border-radius: 50%; animation: pulse 2.2s ease-in-out infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.5; transform: scale(0.75); } }
+    .hero-name { font-family: var(--font-serif); font-size: clamp(2.8rem, 7vw, 5rem); line-height: 1.08; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 20px; opacity: 0; animation: fadeUp 0.6s ease 0.2s forwards; }
+    .hero-name em { font-style: italic; color: var(--text-secondary); }
+    .hero-tagline { font-size: 1.1rem; font-weight: 400; color: var(--text-secondary); max-width: 520px; line-height: 1.7; margin-bottom: 40px; opacity: 0; animation: fadeUp 0.6s ease 0.3s forwards; }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; opacity: 0; animation: fadeUp 0.6s ease 0.4s forwards; }
+    .btn-primary { display: inline-flex; align-items: center; gap: 6px; background: var(--accent); color: #fff; text-decoration: none; font-size: 0.9rem; font-weight: 500; padding: 11px 22px; border-radius: 9px; transition: all var(--transition); box-shadow: 0 2px 8px rgba(42,110,245,0.22); }
+    .btn-primary:hover { background: var(--accent-hover); box-shadow: 0 4px 14px rgba(42,110,245,0.32); transform: translateY(-1px); }
+    .btn-secondary { display: inline-flex; align-items: center; gap: 6px; background: transparent; color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; font-weight: 400; padding: 11px 22px; border-radius: 9px; border: 1.5px solid var(--border); transition: all var(--transition); }
+    .btn-secondary:hover { border-color: var(--text-muted); color: var(--text-primary); background: var(--surface); }
+    .hero-scroll { margin-top: 72px; display: flex; align-items: center; gap: 12px; opacity: 0; animation: fadeUp 0.6s ease 0.6s forwards; }
+    .scroll-line { width: 40px; height: 1px; background: var(--border); }
+    .scroll-text { font-size: 0.75rem; color: var(--text-muted); letter-spacing: 0.05em; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* DIVIDER */
+    .divider { height: 1px; background: var(--border); margin: 0 32px; }
+
+    /* SECTION HEADER */
+    .section-label { font-size: 0.75rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+    .section-title { font-family: var(--font-serif); font-size: clamp(1.8rem, 4vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 16px; }
+    .section-subtitle { font-size: 1rem; color: var(--text-secondary); max-width: 480px; line-height: 1.65; }
+
+    /* ABOUT */
+    #about .container { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; margin-top: 48px; }
+    .about-text p { font-size: 1rem; color: var(--text-secondary); line-height: 1.78; margin-bottom: 18px; }
+    .about-text p:last-child { margin-bottom: 0; }
+    .about-text strong { color: var(--text-primary); font-weight: 500; }
+    .about-aside { display: flex; flex-direction: column; gap: 28px; }
+    .aside-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow-sm); }
+    .aside-card-label { font-size: 0.72rem; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 12px; }
+    .aside-card-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .aside-card-list li { font-size: 0.9rem; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+    .aside-card-list li::before { content: ''; width: 4px; height: 4px; background: var(--text-muted); border-radius: 50%; flex-shrink: 0; }
+
+    /* CURRENTLY LEARNING */
+    #learning { padding: 52px 0; border-top: 1px solid var(--border); }
+    #learning .container { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+    .learning-inner { display: flex; align-items: center; gap: 32px; flex-wrap: wrap; }
+    .learning-label { font-size: 0.75rem; font-weight: 500; color: var(--text-muted); letter-spacing: 0.1em; text-transform: uppercase; flex-shrink: 0; }
+    .learning-items { display: flex; flex-wrap: wrap; gap: 8px; }
+    .learning-tag { font-size: 0.84rem; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 5px 14px; display: flex; align-items: center; gap: 6px; }
+    .learning-dot { width: 5px; height: 5px; background: var(--accent); border-radius: 50%; opacity: 0.55; flex-shrink: 0; }
+
+    /* SKILLS */
+    #skills { background: var(--surface); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    #skills .container { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+    .skills-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 48px; }
+    .skill-group { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius); padding: 22px; }
+    .skill-group-title { font-size: 0.78rem; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 14px; }
+    .skill-tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { font-size: 0.82rem; font-weight: 400; color: var(--text-secondary); background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 4px 10px; transition: all var(--transition); }
+    .tag:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
+
+    /* PROJECTS */
+    #projects .container { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+    .projects-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 48px; }
+    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-lg); overflow: hidden; margin-bottom: 28px; box-shadow: var(--shadow-sm); transition: box-shadow var(--transition), transform var(--transition); }
+    .project-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .project-card:last-child { margin-bottom: 0; }
+    .project-header { padding: 32px 36px 24px; border-bottom: 1px solid var(--border); }
+    .project-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 16px; }
+    .project-number { font-size: 0.75rem; font-weight: 600; color: var(--text-muted); letter-spacing: 0.06em; }
+    .project-type-tag { font-size: 0.75rem; font-weight: 500; padding: 3px 9px; border-radius: 5px; letter-spacing: 0.03em; }
+    .tag-fintech { background: #e8f4fd; color: #2980b9; }
+    .tag-ai { background: #f0f7ee; color: #27ae60; }
+    .tag-analytics { background: #fef8e7; color: #d68910; }
+    .project-title { font-family: var(--font-serif); font-size: 1.7rem; line-height: 1.2; letter-spacing: -0.02em; color: var(--text-primary); margin-bottom: 10px; }
+    .project-summary { font-size: 0.95rem; color: var(--text-secondary); line-height: 1.65; max-width: 560px; }
+
+    /* MOCKUP STRIP */
+    .project-mockup { border-bottom: 1px solid var(--border); background: #f2f1ee; padding: 24px 36px; display: flex; gap: 16px; overflow-x: auto; scrollbar-width: none; }
+    .project-mockup::-webkit-scrollbar { display: none; }
+    .mockup-item { display: flex; flex-direction: column; align-items: center; flex-shrink: 0; }
+    .mockup-screen { width: 164px; height: 112px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.07); }
+    .mockup-screen svg { width: 100%; height: 100%; display: block; }
+    .mockup-label { font-size: 0.68rem; color: var(--text-muted); margin-top: 7px; letter-spacing: 0.02em; }
+
+    /* PROJECT BODY */
+    .project-body { display: grid; grid-template-columns: 1fr 1fr; }
+    .project-section { padding: 28px 36px; border-right: 1px solid var(--border); }
+    .project-section:last-child { border-right: none; }
+    .project-section:nth-child(3), .project-section:nth-child(4) { border-top: 1px solid var(--border); }
+    .project-section-label { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .project-section p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.7; }
+    .project-section ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+    .project-section ul li { font-size: 0.875rem; color: var(--text-secondary); display: flex; align-items: flex-start; gap: 8px; line-height: 1.55; }
+    .project-section ul li::before { content: '→'; color: var(--accent); font-size: 0.8rem; flex-shrink: 0; margin-top: 1px; }
+
+    /* CASE STUDY PANEL */
+    .case-study-panel { display: none; border-top: 1px solid var(--border); background: #faf9f7; padding: 32px 36px; }
+    .case-study-panel.open { display: block; }
+    .case-study-panel h4 { font-family: var(--font-serif); font-size: 1.15rem; color: var(--text-primary); margin-bottom: 18px; letter-spacing: -0.01em; }
+    .case-study-panel p { font-size: 0.9rem; color: var(--text-secondary); line-height: 1.78; margin-bottom: 14px; }
+    .case-study-panel p:last-child { margin-bottom: 0; }
+    .case-study-panel strong { color: var(--text-primary); font-weight: 500; }
+    .cs-rule { height: 1px; background: var(--border); margin: 18px 0; }
+
+    /* PROJECT FOOTER */
+    .project-footer { padding: 20px 36px; border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; background: var(--bg); flex-wrap: wrap; gap: 12px; }
+    .project-stack { display: flex; flex-wrap: wrap; gap: 6px; }
+    .project-stack .tag { font-size: 0.78rem; padding: 3px 9px; }
+    .project-link { font-size: 0.85rem; font-weight: 500; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: 5px; cursor: pointer; background: none; border: none; font-family: var(--font-sans); transition: gap var(--transition); }
+    .project-link:hover { gap: 8px; }
+
+    /* CONTACT */
+    #contact { background: var(--text-primary); color: var(--bg); }
+    #contact .container { max-width: 880px; margin: 0 auto; padding: 0 32px; }
+    #contact .section-label { color: rgba(255,255,255,0.32); }
+    #contact .section-title { color: #fff; }
+    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; margin-top: 48px; align-items: start; }
+    .contact-text { font-size: 1rem; color: rgba(255,255,255,0.52); line-height: 1.78; margin-bottom: 32px; }
+    .contact-links { display: flex; flex-direction: column; }
+    .contact-link { display: flex; align-items: center; gap: 12px; text-decoration: none; color: rgba(255,255,255,0.65); font-size: 0.9rem; transition: color var(--transition); padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .contact-link:last-child { border-bottom: none; }
+    .contact-link:hover { color: #fff; }
+    .contact-link-icon { width: 32px; height: 32px; background: rgba(255,255,255,0.06); border-radius: 8px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 0.85rem; transition: background var(--transition); }
+    .contact-link:hover .contact-link-icon { background: rgba(255,255,255,0.11); }
+    .contact-aside { background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: var(--radius-lg); padding: 32px; }
+    .contact-aside-title { font-family: var(--font-serif); font-size: 1.3rem; color: #fff; margin-bottom: 16px; line-height: 1.3; }
+    .contact-aside p { font-size: 0.9rem; color: rgba(255,255,255,0.48); line-height: 1.75; margin-bottom: 22px; }
+    .contact-aside-badges { display: flex; flex-wrap: wrap; gap: 8px; }
+    .contact-badge { font-size: 0.78rem; font-weight: 500; padding: 5px 12px; border-radius: 20px; background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.58); border: 1px solid rgba(255,255,255,0.1); }
+
+    /* FOOTER */
+    footer { background: var(--text-primary); border-top: 1px solid rgba(255,255,255,0.06); padding: 28px 40px; display: flex; align-items: center; justify-content: space-between; }
+    .footer-name { font-family: var(--font-serif); font-size: 0.9rem; color: rgba(255,255,255,0.3); }
+    .footer-copy { font-size: 0.78rem; color: rgba(255,255,255,0.18); }
+
+    /* REVEAL */
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 0.55s ease, transform 0.55s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      nav { padding: 0 20px; }
+      .nav-links { display: none; }
+      section { padding: 72px 0; }
+      .container, #about .container, #skills .container, #projects .container, #contact .container, #learning .container { padding: 0 20px; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .skills-grid { grid-template-columns: 1fr 1fr; }
+      .project-body { grid-template-columns: 1fr; }
+      .project-section { border-right: none !important; }
+      .project-section:nth-child(2), .project-section:nth-child(3), .project-section:nth-child(4) { border-top: 1px solid var(--border); }
+      .project-header, .case-study-panel { padding: 24px 20px; }
+      .project-footer { padding: 16px 20px; }
+      .project-section { padding: 22px 20px; }
+      .project-mockup { padding: 18px 20px; }
+      .contact-grid { grid-template-columns: 1fr; gap: 36px; }
+      .hero-inner { padding: 0 20px; }
+      .divider { margin: 0 20px; }
+      footer { flex-direction: column; gap: 6px; text-align: center; padding: 24px 20px; }
+      .projects-header { flex-direction: column; align-items: flex-start; gap: 8px; }
+      .learning-inner { gap: 14px; flex-direction: column; align-items: flex-start; }
+    }
+    @media (max-width: 520px) { .skills-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">Aishwarya Shelke</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:ashelke1911@gmail.com" class="nav-cta">Get in touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div class="hero-eyebrow"><span class="hero-dot"></span>Open to internships &middot; Summer 2025</div>
+    <h1 class="hero-name">CS student<br><em>designing things</em><br>that make sense.</h1>
+    <p class="hero-tagline">I'm Aishwarya — a Computer Science student who got into design because I kept noticing how often good technology fails at the interface. I like building things that are simple, useful, and honest.</p>
+    <div class="hero-actions">
+      <a href="#projects" class="btn-primary">See my work <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M8 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a href="#about" class="btn-secondary">About me</a>
+    </div>
+    <div class="hero-scroll"><span class="scroll-line"></span><span class="scroll-text">scroll to explore</span></div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">About</div>
+    <h2 class="section-title">My interest in design came from<br>building products and noticing<br>where users struggled.</h2>
+    <div class="about-grid">
+      <div class="about-text reveal">
+        <p>I'm a B.Tech Computer Science student who got genuinely interested in product design during a hackathon. I kept asking — <strong>why does this feature feel confusing?</strong> Why is this workflow three steps when it should be one?</p>
+        <p>Having a technical background helps. I understand what's possible, what's expensive, and what a developer will actually build. That context makes me better at design decisions — not just aesthetic ones, but functional ones.</p>
+        <p>I'm particularly interested in <strong>fintech and product-based startups</strong> — spaces where design has direct impact on real people's trust, money, and decisions. I want to be in environments where I can learn fast and contribute early.</p>
+        <p>I'm not trying to pretend I know everything. I'm here to grow, work on hard problems, and figure things out alongside a good team.</p>
+      </div>
+      <div class="about-aside reveal">
+        <div class="aside-card">
+          <div class="aside-card-label">Currently</div>
+          <ul class="aside-card-list">
+            <li>B.Tech CSE, 3rd Year</li>
+            <li>Learning Figma &amp; interaction design</li>
+            <li>Building UX case studies</li>
+            <li>Open to internship roles</li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <div class="aside-card-label">Interests</div>
+          <ul class="aside-card-list">
+            <li>Fintech &amp; financial inclusion</li>
+            <li>AI/ML-powered products</li>
+            <li>Dashboard &amp; data UX</li>
+            <li>Accessibility in design</li>
+          </ul>
+        </div>
+        <div class="aside-card">
+          <div class="aside-card-label">Background</div>
+          <ul class="aside-card-list">
+            <li>Hackathons &amp; coding competitions</li>
+            <li>Java, Python, HTML/CSS</li>
+            <li>AI/ML project experience</li>
+            <li>Comfortable reading codebases</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENTLY LEARNING -->
+<section id="learning">
+  <div class="container">
+    <div class="learning-inner reveal">
+      <span class="learning-label">Currently learning</span>
+      <div class="learning-items">
+        <span class="learning-tag"><span class="learning-dot"></span>Interaction design</span>
+        <span class="learning-tag"><span class="learning-dot"></span>Design systems</span>
+        <span class="learning-tag"><span class="learning-dot"></span>Product thinking</span>
+        <span class="learning-tag"><span class="learning-dot"></span>Motion in interfaces</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-label">Skills</div>
+    <h2 class="section-title">What I work with.</h2>
+    <p class="section-subtitle">A mix of design and engineering tools. I'm comfortable moving between both.</p>
+    <div class="skills-grid">
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Design</div>
+        <div class="skill-tags">
+          <span class="tag">Figma</span><span class="tag">Wireframing</span><span class="tag">Prototyping</span><span class="tag">User flows</span><span class="tag">Typography</span><span class="tag">Accessibility</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">Engineering</div>
+        <div class="skill-tags">
+          <span class="tag">Java</span><span class="tag">Python</span><span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">REST APIs</span><span class="tag">Git</span>
+        </div>
+      </div>
+      <div class="skill-group reveal">
+        <div class="skill-group-title">AI / Data</div>
+        <div class="skill-tags">
+          <span class="tag">ML basics</span><span class="tag">TensorFlow</span><span class="tag">Data viz</span><span class="tag">Jupyter</span><span class="tag">Pandas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="projects-header">
+      <div>
+        <div class="section-label">Projects</div>
+        <h2 class="section-title">Things I've built.</h2>
+      </div>
+      <p style="font-size:0.85rem;color:var(--text-muted);max-width:220px;line-height:1.55;text-align:right;">Student projects, but with real design thinking behind them.</p>
+    </div>
+
+    <!-- PROJECT 1: KISANPAY -->
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-meta"><span class="project-number">01</span><span class="project-type-tag tag-fintech">Fintech · Agri</span></div>
+        <h3 class="project-title">KisanPay</h3>
+        <p class="project-summary">A digital payments and crop workflow platform designed for farmers — people who often use shared devices, may have limited literacy, and need to trust an app before they use it.</p>
+      </div>
+
+      <div class="project-mockup">
+        <!-- Onboarding -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="22" y="16" width="120" height="10" rx="5" fill="#e8e5e0"/>
+              <rect x="42" y="32" width="80" height="6" rx="3" fill="#d0cdc8"/>
+              <rect x="16" y="50" width="132" height="20" rx="7" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="26" y="58" width="44" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="16" y="76" width="132" height="24" rx="9" fill="#2a6ef5"/>
+              <rect x="54" y="85" width="56" height="6" rx="3" fill="rgba(255,255,255,0.85)"/>
+            </svg>
+          </div>
+          <div class="mockup-label">Onboarding</div>
+        </div>
+        <!-- Payment -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="12" y="12" width="140" height="32" rx="8" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="18" width="32" height="5" rx="2" fill="#d0cdc8"/>
+              <rect x="22" y="27" width="64" height="10" rx="3" fill="#1a1916" opacity="0.75"/>
+              <rect x="12" y="50" width="66" height="28" rx="7" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="57" width="28" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="22" y="65" width="44" height="6" rx="3" fill="#2a6ef5" opacity="0.75"/>
+              <rect x="86" y="50" width="66" height="28" rx="7" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="96" y="57" width="28" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="96" y="65" width="36" height="6" rx="3" fill="#4caf69" opacity="0.7"/>
+              <rect x="12" y="84" width="140" height="20" rx="8" fill="#2a6ef5"/>
+              <rect x="54" y="91" width="56" height="5" rx="2" fill="rgba(255,255,255,0.85)"/>
+            </svg>
+          </div>
+          <div class="mockup-label">Send Payment</div>
+        </div>
+        <!-- Mandi prices -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="12" y="12" width="64" height="6" rx="3" fill="#1a1916" opacity="0.65"/>
+              <rect x="12" y="24" width="140" height="1" fill="#e8e5e0"/>
+              <rect x="12" y="30" width="140" height="18" rx="5" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="36" width="44" height="5" rx="2" fill="#d0cdc8"/>
+              <rect x="114" y="36" width="28" height="5" rx="2" fill="#4caf69" opacity="0.85"/>
+              <rect x="12" y="54" width="140" height="18" rx="5" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="60" width="44" height="5" rx="2" fill="#d0cdc8"/>
+              <rect x="114" y="60" width="28" height="5" rx="2" fill="#d68910" opacity="0.85"/>
+              <rect x="12" y="78" width="140" height="18" rx="5" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="84" width="44" height="5" rx="2" fill="#d0cdc8"/>
+              <rect x="114" y="84" width="28" height="5" rx="2" fill="#4caf69" opacity="0.85"/>
+            </svg>
+          </div>
+          <div class="mockup-label">Mandi Prices</div>
+        </div>
+        <!-- Transactions -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="12" y="10" width="54" height="6" rx="3" fill="#1a1916" opacity="0.65"/>
+              <rect x="12" y="24" width="140" height="20" rx="6" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <circle cx="26" cy="34" r="7" fill="#eef2fe"/>
+              <rect x="40" y="30" width="52" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="40" y="37" width="32" height="3" rx="1.5" fill="#e8e5e0"/>
+              <rect x="122" y="32" width="22" height="4" rx="2" fill="#4caf69" opacity="0.85"/>
+              <rect x="12" y="50" width="140" height="20" rx="6" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <circle cx="26" cy="60" r="7" fill="#f0f7ee"/>
+              <rect x="40" y="56" width="52" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="40" y="63" width="32" height="3" rx="1.5" fill="#e8e5e0"/>
+              <rect x="122" y="58" width="22" height="4" rx="2" fill="#d68910" opacity="0.85"/>
+              <rect x="12" y="76" width="140" height="20" rx="6" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <circle cx="26" cy="86" r="7" fill="#eef2fe"/>
+              <rect x="40" y="82" width="52" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="40" y="89" width="32" height="3" rx="1.5" fill="#e8e5e0"/>
+              <rect x="122" y="84" width="22" height="4" rx="2" fill="#4caf69" opacity="0.85"/>
+            </svg>
+          </div>
+          <div class="mockup-label">Transactions</div>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="project-section">
+          <div class="project-section-label">The Problem</div>
+          <p>Most fintech apps assume the user is a smartphone-native urban professional. For farmers, that means confusing layouts, too much text, and workflows that break when the connection is slow. I wanted to explore what a payment app looks like when you actually design for the user.</p>
+        </div>
+        <div class="project-section">
+          <div class="project-section-label">Design Decisions</div>
+          <ul>
+            <li>Large tap targets and icon-first navigation to reduce reliance on reading</li>
+            <li>Offline-first mindset — critical actions queue until reconnected</li>
+            <li>Plain language confirmation screens before any payment</li>
+            <li>Mandi price info surfaced in the same flow as payments</li>
+          </ul>
+        </div>
+        <div class="project-section">
+          <div class="project-section-label">What I Learned</div>
+          <p>Accessibility isn't just about screen readers. Designing for low literacy, shared devices, and intermittent connectivity forced better decisions. A lot of fintech UX debt comes from never questioning early assumptions about who the actual user is.</p>
+        </div>
+        <div class="project-section">
+          <div class="project-section-label">Key Screens</div>
+          <ul>
+            <li>Onboarding with OTP — minimal fields, no unnecessary friction</li>
+            <li>Home dashboard with balance + one-tap "Send Money" entry</li>
+            <li>Crop log linking payments to specific harvest cycles</li>
+            <li>Transaction history with clear, unambiguous status indicators</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-study-panel" id="cs-kisanpay">
+        <h4>Full Case Study</h4>
+        <p><strong>Context.</strong> KisanPay started as a hackathon concept. The prompt was open-ended — "solve a financial problem." I kept coming back to the same question: why does most fintech ignore the 140 million farming households in India? The assumption baked into most payment apps is that the user is educated, urban, and smartphone-fluent. That assumption excludes a huge part of the population.</p>
+        <div class="cs-rule"></div>
+        <p><strong>Process.</strong> I mapped out what a farmer's financial week actually looks like — selling produce at the mandi, paying input suppliers, receiving money from buyers. The flows are real and repeated. The problem isn't that farmers don't want to use digital payments. It's that the apps don't meet them where they are.</p>
+        <p>I focused on three constraints that shaped every decision: literacy (some users can't read fluently), shared devices (a phone is often passed between family members), and connectivity (4G isn't always available in rural areas).</p>
+        <div class="cs-rule"></div>
+        <p><strong>Key decisions.</strong> Icon-first navigation — less text to parse. Large tap targets to reduce mis-taps on cheaper handsets. A confirmation screen with a plain language summary before every payment. Offline queuing so a payment initiated in low connectivity completes when signal returns. Mandi price data pulled into the same app so users don't need to switch between sources.</p>
+        <div class="cs-rule"></div>
+        <p><strong>Reflection.</strong> This was the first project where I really thought about what "user" means beyond a persona card. Designing for someone with different constraints than yourself is uncomfortable — you realize how many assumptions you carry. That discomfort was useful.</p>
+      </div>
+
+      <div class="project-footer">
+        <div class="project-stack">
+          <span class="tag">Figma</span><span class="tag">Mobile UX</span><span class="tag">Accessibility</span><span class="tag">Fintech</span>
+        </div>
+        <button class="project-link" onclick="toggleCase('cs-kisanpay', this)">
+          View case study <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5h10M7.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- PROJECT 2: BRAIN TUMOR -->
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-meta"><span class="project-number">02</span><span class="project-type-tag tag-ai">AI · Healthcare</span></div>
+        <h3 class="project-title">Brain Tumor Detection Dashboard</h3>
+        <p class="project-summary">An ML model for tumor classification in MRI scans — but more interestingly, an attempt to make the model's output actually usable for a doctor reviewing cases.</p>
+      </div>
+
+      <div class="project-mockup">
+        <!-- MRI dashboard -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="12" y="12" width="84" height="72" rx="6" fill="#1a1916" opacity="0.88"/>
+              <ellipse cx="54" cy="48" rx="28" ry="26" fill="#3a3836"/>
+              <ellipse cx="50" cy="42" rx="10" ry="9" fill="#5a5856"/>
+              <ellipse cx="60" cy="36" rx="6" ry="5" fill="none" stroke="#ef4444" stroke-width="1.5" stroke-dasharray="2,1.5"/>
+              <rect x="102" y="12" width="50" height="18" rx="5" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="110" y="17" width="26" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="110" y="23" width="34" height="3" rx="1.5" fill="#e8e5e0"/>
+              <rect x="102" y="36" width="50" height="30" rx="5" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="110" y="41" width="22" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="110" y="48" width="34" height="7" rx="3" fill="#e8e5e0"/>
+              <rect x="110" y="48" width="26" height="7" rx="3" fill="#ef4444" opacity="0.75"/>
+              <rect x="110" y="59" width="28" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="12" y="90" width="140" height="12" rx="4" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="94" width="44" height="3" rx="1.5" fill="#e8e5e0"/>
+            </svg>
+          </div>
+          <div class="mockup-label">MRI Dashboard</div>
+        </div>
+        <!-- Confidence viz -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="12" y="12" width="140" height="9" rx="4" fill="#e8e5e0" opacity="0.6"/>
+              <rect x="12" y="12" width="86" height="9" rx="4" fill="#ef4444" opacity="0.65"/>
+              <rect x="100" y="14" width="44" height="5" rx="2" fill="#fff" opacity="0.85"/>
+              <rect x="12" y="28" width="54" height="5" rx="2" fill="#d0cdc8"/>
+              <rect x="120" y="28" width="32" height="5" rx="2" fill="#1a1916" opacity="0.55"/>
+              <rect x="12" y="40" width="74" height="6" rx="3" fill="#e8e5e0"/>
+              <rect x="12" y="40" width="62" height="6" rx="3" fill="#ef4444" opacity="0.65"/>
+              <rect x="12" y="54" width="74" height="6" rx="3" fill="#e8e5e0"/>
+              <rect x="12" y="54" width="18" height="6" rx="3" fill="#d68910" opacity="0.65"/>
+              <rect x="12" y="68" width="74" height="6" rx="3" fill="#e8e5e0"/>
+              <rect x="12" y="68" width="8" height="6" rx="3" fill="#4caf69" opacity="0.65"/>
+              <rect x="12" y="82" width="140" height="22" rx="6" fill="#fff" stroke="#ef4444" stroke-width="1"/>
+              <rect x="22" y="88" width="8" height="8" rx="2" fill="#ef4444" opacity="0.6"/>
+              <rect x="36" y="89" width="82" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="36" y="96" width="60" height="3" rx="1.5" fill="#e8e5e0"/>
+            </svg>
+          </div>
+          <div class="mockup-label">AI Confidence</div>
+        </div>
+        <!-- Case queue -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="12" y="10" width="140" height="20" rx="5" fill="#fff" stroke="#ef4444" stroke-width="1.2"/>
+              <rect x="22" y="16" width="64" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="22" y="22" width="38" height="3" rx="1.5" fill="#e8e5e0"/>
+              <rect x="130" y="14" width="14" height="12" rx="3" fill="#ef4444" opacity="0.15"/>
+              <rect x="133" y="17" width="8" height="6" rx="2" fill="#ef4444" opacity="0.7"/>
+              <rect x="12" y="36" width="140" height="20" rx="5" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="42" width="64" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="22" y="48" width="38" height="3" rx="1.5" fill="#e8e5e0"/>
+              <rect x="130" y="40" width="14" height="12" rx="3" fill="#d68910" opacity="0.15"/>
+              <rect x="133" y="43" width="8" height="6" rx="2" fill="#d68910" opacity="0.7"/>
+              <rect x="12" y="62" width="140" height="20" rx="5" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="68" width="64" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="22" y="74" width="38" height="3" rx="1.5" fill="#e8e5e0"/>
+              <rect x="130" y="66" width="14" height="12" rx="3" fill="#4caf69" opacity="0.15"/>
+              <rect x="133" y="69" width="8" height="6" rx="2" fill="#4caf69" opacity="0.7"/>
+              <rect x="12" y="88" width="140" height="16" rx="5" fill="#2a6ef5"/>
+              <rect x="46" y="94" width="72" height="4" rx="2" fill="rgba(255,255,255,0.8)"/>
+            </svg>
+          </div>
+          <div class="mockup-label">Case Queue</div>
+        </div>
+        <!-- Scan analysis -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="12" y="10" width="92" height="76" rx="6" fill="#1a1916" opacity="0.85"/>
+              <ellipse cx="58" cy="48" rx="26" ry="24" fill="#3a3836"/>
+              <ellipse cx="54" cy="44" rx="8" ry="7" fill="#5a5856"/>
+              <rect x="46" y="34" width="24" height="14" rx="2" fill="none" stroke="#2a6ef5" stroke-width="1.5"/>
+              <rect x="46" y="24" width="38" height="10" rx="3" fill="#2a6ef5"/>
+              <rect x="50" y="27" width="26" height="4" rx="2" fill="rgba(255,255,255,0.85)"/>
+              <rect x="110" y="10" width="42" height="16" rx="4" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="116" y="15" width="22" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="116" y="20" width="30" height="3" rx="1.5" fill="#e8e5e0"/>
+              <rect x="110" y="32" width="42" height="16" rx="4" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="116" y="37" width="22" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="116" y="42" width="30" height="3" rx="1.5" fill="#e8e5e0"/>
+              <rect x="110" y="54" width="42" height="22" rx="4" fill="#f0f7ee" stroke="#4caf69" stroke-width="1"/>
+              <rect x="116" y="60" width="26" height="4" rx="2" fill="#4caf69" opacity="0.7"/>
+              <rect x="116" y="67" width="20" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="12" y="92" width="140" height="12" rx="4" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="96" width="44" height="3" rx="1.5" fill="#e8e5e0"/>
+              <rect x="118" y="95" width="24" height="5" rx="2" fill="#2a6ef5" opacity="0.7"/>
+            </svg>
+          </div>
+          <div class="mockup-label">Scan Analysis</div>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="project-section">
+          <div class="project-section-label">The Problem</div>
+          <p>Most ML demo projects show accuracy numbers and stop there. I got curious: what does a radiologist actually do with this output? How should the interface communicate uncertainty? What context do they need to make a call quickly? The model was only half the project.</p>
+        </div>
+        <div class="project-section">
+          <div class="project-section-label">Design Decisions</div>
+          <ul>
+            <li>Confidence shown as a visual indicator, not just a raw percentage</li>
+            <li>Low-confidence cases flagged prominently — don't let doctors over-trust</li>
+            <li>Patient history and scan side-by-side to avoid context switching</li>
+            <li>Single-action flow: upload → review → annotate → mark reviewed</li>
+          </ul>
+        </div>
+        <div class="project-section">
+          <div class="project-section-label">What I Learned</div>
+          <p>AI tools in high-stakes settings need to communicate uncertainty, not just results. Designing around that forced me to think carefully about trust — how interfaces build or break it. Doctors carry a lot of context, and a bad layout wastes it fast.</p>
+        </div>
+        <div class="project-section">
+          <div class="project-section-label">Key Features</div>
+          <ul>
+            <li>MRI viewer with detected region overlay</li>
+            <li>Classification result with confidence band</li>
+            <li>Case review queue with priority sorting</li>
+            <li>Exportable report with annotations for handoff</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-study-panel" id="cs-brain">
+        <h4>Full Case Study</h4>
+        <p><strong>Context.</strong> This started as an ML project — build a model that classifies brain tumors from MRI images. I used a public dataset and got reasonable accuracy. But the more I worked on it, the more I kept thinking about the interface problem: who actually uses something like this, and what do they need from it?</p>
+        <div class="cs-rule"></div>
+        <p><strong>The UX question.</strong> I thought about a radiologist reviewing scans in a hospital. They're context-switching constantly, seeing dozens of cases a day. They need to know quickly whether a scan needs immediate attention, and they need to be able to push back on the model if it feels wrong. A raw confidence percentage doesn't give them that. A visual confidence band with a clear "flag for review" state does.</p>
+        <div class="cs-rule"></div>
+        <p><strong>Key decisions.</strong> The dashboard shows the scan and patient history side-by-side — no tab switching. The AI result appears below the scan with a color-coded confidence indicator (green = high, amber = medium, red = low). Low-confidence cases are automatically moved to a "needs review" queue. Doctors can annotate scans and export a structured report for handoff.</p>
+        <div class="cs-rule"></div>
+        <p><strong>Reflection.</strong> I'm a CS student, not a doctor, so I was designing from research and inference rather than real user interviews. That's a real limitation. But the exercise taught me to think about trust in interfaces — and that AI outputs need to be honest about what they don't know.</p>
+      </div>
+
+      <div class="project-footer">
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">TensorFlow</span><span class="tag">Dashboard UX</span><span class="tag">Healthcare</span>
+        </div>
+        <button class="project-link" onclick="toggleCase('cs-brain', this)">
+          View case study <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5h10M7.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- PROJECT 3: ELECTRICITY DEMAND -->
+    <div class="project-card reveal">
+      <div class="project-header">
+        <div class="project-meta"><span class="project-number">03</span><span class="project-type-tag tag-analytics">Analytics · Energy</span></div>
+        <h3 class="project-title">Peak Electricity Demand Monitor</h3>
+        <p class="project-summary">A smart grid analytics project that predicts peak demand periods — and a dashboard designed to surface that information without overwhelming the people who actually use it.</p>
+      </div>
+
+      <div class="project-mockup">
+        <!-- Overview -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="12" y="10" width="42" height="28" rx="5" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="20" y="16" width="22" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="20" y="24" width="28" height="8" rx="3" fill="#1a1916" opacity="0.7"/>
+              <rect x="62" y="10" width="42" height="28" rx="5" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="70" y="16" width="22" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="70" y="24" width="28" height="8" rx="3" fill="#d68910" opacity="0.7"/>
+              <rect x="112" y="10" width="42" height="28" rx="5" fill="#fff" stroke="#ef4444" stroke-width="1"/>
+              <rect x="120" y="16" width="22" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="120" y="24" width="28" height="8" rx="3" fill="#ef4444" opacity="0.65"/>
+              <rect x="12" y="44" width="140" height="58" rx="6" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <line x1="22" y1="58" x2="144" y2="58" stroke="#f0eeeb" stroke-width="1"/>
+              <line x1="22" y1="72" x2="144" y2="72" stroke="#f0eeeb" stroke-width="1"/>
+              <line x1="22" y1="86" x2="144" y2="86" stroke="#f0eeeb" stroke-width="1"/>
+              <polyline points="22,92 38,80 54,72 70,62 86,60 102,66 118,74 134,68" fill="none" stroke="#2a6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polygon points="22,92 38,80 54,72 70,62 86,60 102,66 118,74 134,68 134,100 22,100" fill="#2a6ef5" opacity="0.07"/>
+              <polyline points="22,94 38,84 54,76 70,68 86,66 102,72 118,80 134,74" fill="none" stroke="#d0cdc8" stroke-width="1.5" stroke-dasharray="3,2"/>
+            </svg>
+          </div>
+          <div class="mockup-label">Overview</div>
+        </div>
+        <!-- 7-day forecast -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="12" y="10" width="140" height="88" rx="6" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <line x1="22" y1="28" x2="144" y2="28" stroke="#f0eeeb" stroke-width="1"/>
+              <line x1="22" y1="46" x2="144" y2="46" stroke="#f0eeeb" stroke-width="1"/>
+              <line x1="22" y1="64" x2="144" y2="64" stroke="#f0eeeb" stroke-width="1"/>
+              <line x1="22" y1="82" x2="144" y2="82" stroke="#f0eeeb" stroke-width="1"/>
+              <polyline points="22,76 38,64 54,50 70,44 86,40 102,48 118,58 134,64" fill="none" stroke="#d0cdc8" stroke-width="1.5" stroke-dasharray="3,2"/>
+              <polyline points="22,74 38,60 54,46 70,40 86,36 102,44 118,54 134,60" fill="none" stroke="#2a6ef5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <polygon points="22,74 38,60 54,46 70,40 86,36 102,44 118,54 134,60 134,92 22,92" fill="#2a6ef5" opacity="0.06"/>
+              <rect x="22" y="16" width="10" height="4" rx="1.5" fill="#2a6ef5"/>
+              <rect x="36" y="16" width="22" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="62" y="16" width="10" height="4" rx="1.5" fill="#d0cdc8" opacity="0.6"/>
+              <rect x="76" y="16" width="26" height="4" rx="2" fill="#e8e5e0"/>
+            </svg>
+          </div>
+          <div class="mockup-label">7-Day Forecast</div>
+        </div>
+        <!-- Alert system -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="12" y="10" width="140" height="22" rx="5" fill="#fef2f2" stroke="#ef4444" stroke-width="1"/>
+              <rect x="22" y="16" width="10" height="10" rx="2" fill="#ef4444" opacity="0.7"/>
+              <rect x="38" y="17" width="64" height="4" rx="2" fill="#1a1916" opacity="0.65"/>
+              <rect x="38" y="23" width="42" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="132" y="14" width="12" height="14" rx="3" fill="#ef4444"/>
+              <rect x="135" y="18" width="6" height="6" rx="1" fill="#fff" opacity="0.8"/>
+              <rect x="12" y="38" width="140" height="20" rx="5" fill="#fef8e7" stroke="#d68910" stroke-width="1"/>
+              <rect x="22" y="44" width="10" height="8" rx="2" fill="#d68910" opacity="0.7"/>
+              <rect x="38" y="45" width="64" height="4" rx="2" fill="#1a1916" opacity="0.55"/>
+              <rect x="38" y="51" width="42" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="12" y="64" width="140" height="20" rx="5" fill="#f0f7ee" stroke="#4caf69" stroke-width="1"/>
+              <rect x="22" y="70" width="10" height="8" rx="2" fill="#4caf69" opacity="0.7"/>
+              <rect x="38" y="71" width="64" height="4" rx="2" fill="#1a1916" opacity="0.45"/>
+              <rect x="38" y="77" width="42" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="12" y="90" width="140" height="14" rx="4" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="95" width="44" height="3" rx="1.5" fill="#d0cdc8"/>
+              <rect x="122" y="93" width="22" height="7" rx="3" fill="#e8e5e0"/>
+            </svg>
+          </div>
+          <div class="mockup-label">Alert System</div>
+        </div>
+        <!-- Regional load -->
+        <div class="mockup-item">
+          <div class="mockup-screen">
+            <svg viewBox="0 0 164 112" xmlns="http://www.w3.org/2000/svg">
+              <rect width="164" height="112" fill="#f9f8f6"/>
+              <rect x="12" y="10" width="140" height="8" rx="3" fill="#e8e5e0" opacity="0.4"/>
+              <rect x="12" y="26" width="140" height="14" rx="4" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="31" width="32" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="82" y="28" width="60" height="10" rx="3" fill="#2a6ef5" opacity="0.18"/>
+              <rect x="82" y="28" width="50" height="10" rx="3" fill="#2a6ef5" opacity="0.5"/>
+              <rect x="12" y="46" width="140" height="14" rx="4" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="51" width="32" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="82" y="48" width="60" height="10" rx="3" fill="#d68910" opacity="0.15"/>
+              <rect x="82" y="48" width="38" height="10" rx="3" fill="#d68910" opacity="0.5"/>
+              <rect x="12" y="66" width="140" height="14" rx="4" fill="#fff" stroke="#e8e5e0" stroke-width="1"/>
+              <rect x="22" y="71" width="32" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="82" y="68" width="60" height="10" rx="3" fill="#4caf69" opacity="0.15"/>
+              <rect x="82" y="68" width="22" height="10" rx="3" fill="#4caf69" opacity="0.5"/>
+              <rect x="12" y="86" width="140" height="14" rx="4" fill="#fff" stroke="#ef4444" stroke-width="1"/>
+              <rect x="22" y="91" width="32" height="4" rx="2" fill="#d0cdc8"/>
+              <rect x="82" y="88" width="60" height="10" rx="3" fill="#ef4444" opacity="0.12"/>
+              <rect x="82" y="88" width="54" height="10" rx="3" fill="#ef4444" opacity="0.5"/>
+            </svg>
+          </div>
+          <div class="mockup-label">Regional Load</div>
+        </div>
+      </div>
+
+      <div class="project-body">
+        <div class="project-section">
+          <div class="project-section-label">The Problem</div>
+          <p>Energy dashboards tend to show everything. Every metric, every chart, every data point — all the time. The operators using them need to make fast calls. I focused on reducing visual noise and making the important things obvious at a glance.</p>
+        </div>
+        <div class="project-section">
+          <div class="project-section-label">Design Decisions</div>
+          <ul>
+            <li>Three-level alert system — no ambiguity about urgency</li>
+            <li>Demand curve with predicted vs. actual clearly differentiated</li>
+            <li>Time-range toggles that preserve context instead of replacing it</li>
+            <li>Color used sparingly — only to signal status, not decoration</li>
+          </ul>
+        </div>
+        <div class="project-section">
+          <div class="project-section-label">What I Learned</div>
+          <p>Data visualization is really about editorial decisions — what you show, hide, and emphasize. I spent more time removing charts than adding them. The hardest part was figuring out what an operator actually needs versus what the data technically allows you to display.</p>
+        </div>
+        <div class="project-section">
+          <div class="project-section-label">Key Views</div>
+          <ul>
+            <li>Live demand overview with current load status</li>
+            <li>7-day prediction chart with confidence intervals</li>
+            <li>Regional breakdown by consumption zone</li>
+            <li>Anomaly log with root cause tagging</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="case-study-panel" id="cs-energy">
+        <h4>Full Case Study</h4>
+        <p><strong>Context.</strong> This project started from a machine learning assignment — predict peak electricity demand from historical consumption data. The model worked reasonably well. But when I built a quick interface to visualize the predictions, I realized the UI was doing the same thing most dashboards do: showing everything at once.</p>
+        <div class="cs-rule"></div>
+        <p><strong>The design problem.</strong> I thought about who actually uses a grid monitoring dashboard. An operator on a shift, dealing with multiple tasks. They don't need to see 12 charts. They need to know: is anything wrong right now? What's coming in the next few hours? Where are the pressure points? The rest is noise.</p>
+        <div class="cs-rule"></div>
+        <p><strong>Key decisions.</strong> I structured the dashboard around a three-level alert system — critical, warning, normal — displayed clearly at the top. The demand graph shows predicted vs. actual with two visually distinct lines (solid vs. dashed). Time-range toggles preserve the current view instead of replacing it with a fresh load. Color is used only for status — never for decoration.</p>
+        <div class="cs-rule"></div>
+        <p><strong>Reflection.</strong> The hardest part wasn't designing the charts. It was deciding what not to show. Every piece of data felt important until I asked: "what decision does this help someone make right now?" That question cleaned up about 60% of the interface.</p>
+      </div>
+
+      <div class="project-footer">
+        <div class="project-stack">
+          <span class="tag">Python</span><span class="tag">Data viz</span><span class="tag">Dashboard UX</span><span class="tag">Analytics</span>
+        </div>
+        <button class="project-link" onclick="toggleCase('cs-energy', this)">
+          View case study <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5h10M7.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container">
+    <div class="section-label">Contact</div>
+    <h2 class="section-title">Let's talk.</h2>
+    <div class="contact-grid">
+      <div>
+        <p class="contact-text">I'm actively looking for product design or UX internship opportunities, especially at fintech companies or early-stage startups.<br><br>If you're working on something interesting, I'd love to hear about it — even if you're not sure I'm the right fit.</p>
+        <div class="contact-links">
+          <a href="mailto:ashelke1911@gmail.com" class="contact-link">
+            <span class="contact-link-icon">✉</span>
+            ashelke1911@gmail.com
+          </a>
+          <a href="https://www.linkedin.com/in/aishwarya-shelke-4232572b1/" class="contact-link" target="_blank" rel="noopener">
+            <span class="contact-link-icon">in</span>
+            linkedin.com/in/aishwarya-shelke
+          </a>
+          <a href="https://github.com/AishwaryaShelke1911" class="contact-link" target="_blank" rel="noopener">
+            <span class="contact-link-icon">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.3 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 21.795 24 17.295 24 12c0-6.63-5.37-12-12-12"/></svg>
+            </span>
+            github.com/AishwaryaShelke1911
+          </a>
+          <a href="resume.pdf" download="Aishwarya_Shelke_Resume.pdf" class="contact-link">
+            <span class="contact-link-icon">↓</span>
+            Download resume
+          </a>
+        </div>
+      </div>
+      <div class="contact-aside">
+        <div class="contact-aside-title">What I'm looking for in a team</div>
+        <p>A place where I can contribute quickly, ask questions without judgment, and work on something that actually matters to users. I learn best when I'm involved end-to-end — from understanding the problem to shipping the thing.</p>
+        <div class="contact-aside-badges">
+          <span class="contact-badge">Fintech</span>
+          <span class="contact-badge">Early-stage startups</span>
+          <span class="contact-badge">Product-based companies</span>
+          <span class="contact-badge">Remote or on-site</span>
+          <span class="contact-badge">6 months preferred</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span class="footer-name">Aishwarya Shelke</span>
+  <span class="footer-copy">Designed &amp; built from scratch &middot; 2025</span>
+</footer>
+
+<script>
+  // Case study expand/collapse
+  function toggleCase(id, btn) {
+    const panel = document.getElementById(id);
+    const isOpen = panel.classList.toggle('open');
+    btn.innerHTML = isOpen
+      ? 'Close <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 11V2M2.5 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+      : 'View case study <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M1.5 6.5h10M7.5 2.5l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    if (isOpen) setTimeout(() => panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' }), 50);
+  }
+
+  // Scroll reveal
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+  // Nav active state
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        document.querySelectorAll('.nav-links a').forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+        });
+      }
+    });
+  }, { rootMargin: '-50% 0px -50% 0px' });
+  document.querySelectorAll('section[id]').forEach(s => navObserver.observe(s));
+
+  // Smooth anchor clicks
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+    });
+  });
+</script>
+</body>
+</html>
